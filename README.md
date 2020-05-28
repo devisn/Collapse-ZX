@@ -84,19 +84,19 @@ In case the CFS 'magic' label is damaged in the tape buffer due to a loading err
 
 The MMAP-tape routines, exposed as shell commands in this recipe, are as follows (optional arguments are in parentheses; only decimal values are accepted):
 * `BINSV (len)` - saving the MMAP content as a raw headerless binary, the whole MMAP area by default
-(may be convenient for storing the existing MMAP filesystem within a single block, saving the freshly assembled kernel binary, creating a null block)
+*(may be convenient for storing the existing MMAP filesystem within a single block, saving the freshly assembled kernel binary, creating a null block)*
 * `BINLD len` (a/o, a by default) - raw binary loading, appending or overwriting the filesystem
-(may be useful for loading the filesystem converted from an SD card image, or a previously stored MMAP)
+*(may be useful for loading the filesystem converted from an SD card image, or a previously stored MMAP)*
 * `HEAD addr len` - saving of the CODE-block header in the Spectrum BASIC format
-(required for loading and launching the self-assembled kernel binary from Spectrum BASIC)
+*(required for loading and launching the self-assembled kernel binary from Spectrum BASIC)*
 * `FILSV file` - saving a particular file as a raw headerless binary
-(useful for exporting a file from the tape CFS)
+*(useful for exporting a file from the tape CFS)*
 * `FILLD filename len (a/o, a by default)` - loading of the raw binary as a file into the existing MMAP filesystem, appending or overwriting the filesystem
-(for importing an external source file or binary) 
-* `CFSSV (file)` - saving a particular file or (by default) the whole existing filesystem as a chain of 256-byte blocks (to be readable by the tape blkdev)
-* `CUTSV filename (len)` - saving the raw MMAP content (whole MMAP area by default) as a single CFS file, cutting it into a chain of blocks (for saving an application binary assembled to bare MMAP. Saving an existing filesystem will error out)
+*(for importing an external source file or binary)*
+* `CFSSV (file)` - saving a particular file or (by default) the whole existing filesystem as a chain of 256-byte blocks *(to be readable by the tape blkdev)*
+* `CUTSV filename (len)` - saving the raw MMAP content (whole MMAP area by default) as a single CFS file, cutting it into a chain of blocks *(for saving an application binary assembled to bare MMAP. Saving an existing filesystem will error out)*
 * `CFSLD (num, 1 by default (a/o, a by default))` - loading of the CFS chain, appending or overwriting the filesystem
-(useful for viewing, editing and converting source files, particularly kernel sources)
+*(useful for viewing, editing and converting source files, particularly kernel sources)*
 For getting the length of a freshly assembled binary, ZTELL routine is exposed, fetching the internal writing counter from within the zasm working memory. It can be accessed by executing `addr ztell: s=a`, then `usr s: print h`.
 
 ## Modifications and further development
